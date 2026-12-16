@@ -1,35 +1,61 @@
+
+using System.Numerics;
+using System.Globalization;
+
 var builder = WebApplication.CreateBuilder(args);
 var app = builder.Build();
 
-long Gcd(long a, long b)
+bool IsNatural(string? s, out BigInteger value)
 {
-    while (b != 0)
-    {
-        long temp = b;
-        b = a % b;
-        a = temp;
-    }
-    return a;
-}
+    value = BigInteger.Zero;
 
-bool IsNatural(string? s, out long value)
-{
-    value = 0;
-    if (string.IsNullOrWhiteSpace(s)) return false;
-    if (!long.TryParse(s, out value)) return false;
+    if (string.IsNullOrEmpty(s))
+        return false;
+
+    // Only positive integer digits are accepted
+    foreach (char c in s)
+    {
+        if (c < '0' || c > '9')
+            return false;
+    }
+
+    if (!BigInteger.TryParse(
+        s,
+        NumberStyles.None,
+        CultureInfo.InvariantCulture,
+        out value))
+        return false;
+
     return value > 0;
 }
 
-app.MapGet("/firozmahmudsaikat_gmail_com", (string? x, string? y) =>
+BigInteger Gcd(BigInteger a, BigInteger b)
 {
-    if (!IsNatural(x, out long a) || !IsNatural(y, out long b))
+    while (b != 0)
     {
-        return Results.Text("NaN", "text/plain");
+        BigInteger temp = b;
+        b = a % b;
+        a = temp;
     }
 
-    long gcd = Gcd(a, b);
-    long lcm = (a / gcd) * b;
-    return Results.Text(lcm.ToString(), "text/plain");
-});
+    return a;
+}
+
+app.MapGet("/firozmahmudsaikat_gmail_com",
+    (string? x, string? y) =>
+    {
+        if (!IsNatural(x, out BigInteger a) ||
+            !IsNatural(y, out BigInteger b))
+        {
+            return Results.Text("NaN", "text/plain");
+        }
+
+        BigInteger gcd = Gcd(a, b);
+        BigInteger lcm = (a / gcd) * b;
+
+        return Results.Text(
+            lcm.ToString(CultureInfo.InvariantCulture),
+            "text/plain");
+    });
 
 app.Run();
