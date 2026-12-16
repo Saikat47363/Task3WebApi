@@ -8,4 +8,5 @@ RUN dotnet publish -c Release -o /app
 FROM mcr.microsoft.com/dotnet/aspnet:8.0
 WORKDIR /app
 COPY --from=build /app .
-ENTRYPOINT ["sh", "-c", "dotnet Task3WebApi.dll --urls http://0.0.0.0:"]
+ENV ASPNETCORE_URLS=http://0.0.0.0:10000
+ENTRYPOINT ["dotnet", "Task3WebApi.dll"]
