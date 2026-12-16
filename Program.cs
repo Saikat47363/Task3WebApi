@@ -20,7 +20,7 @@ bool IsNatural(string? s, out long value)
     return value > 0;
 }
 
-app.MapGet("/lcm/firozmahmudsaikat_gmail_com", (string? x, string? y) =>
+app.MapGet("/firozmahmudsaikat_gmail_com", (string? x, string? y) =>
 {
     if (!IsNatural(x, out long a) || !IsNatural(y, out long b))
     {
